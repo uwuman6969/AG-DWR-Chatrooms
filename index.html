@@ -1,12 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ChatRooms</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -21,34 +23,36 @@
     }
 
     .sidebar {
-      width: 230px;
+      width: 240px;
       background: #2b2d31;
-      padding: 20px;
+      padding: 22px;
     }
 
-    .sidebar h2 { color: #a78bfa; }
+    .sidebar h2 {
+      color: #a78bfa;
+      margin-top: 5px;
+    }
 
     .channel {
+      background: #404249;
       padding: 12px;
-      margin: 8px 0;
-      background: #383a40;
-      border-radius: 8px;
-      cursor: pointer;
+      border-radius: 7px;
+      margin-top: 20px;
+      font-weight: bold;
     }
-
-    .channel:hover { background: #484a52; }
 
     .chat {
       flex: 1;
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     .header {
       padding: 20px;
       background: #2b2d31;
-      font-weight: bold;
       border-bottom: 1px solid #444;
+      font-weight: bold;
     }
 
     .messages {
@@ -58,25 +62,30 @@
     }
 
     .message {
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       line-height: 1.5;
+      overflow-wrap: anywhere;
     }
 
-    .message strong { color: #c4b5fd; }
+    .message strong {
+      color: #c4b5fd;
+    }
 
     .input-area {
       display: flex;
-      padding: 15px;
       gap: 10px;
+      padding: 15px;
     }
 
     input {
       flex: 1;
+      min-width: 0;
       padding: 14px;
       border: none;
       border-radius: 8px;
       background: #383a40;
       color: white;
+      font-size: 15px;
       outline: none;
     }
 
@@ -87,39 +96,61 @@
       background: #5865f2;
       color: white;
       cursor: pointer;
+      font-weight: bold;
     }
 
-    button:hover { background: #4752c4; }
+    button:hover {
+      background: #4752c4;
+    }
+
+    @media (max-width: 550px) {
+      .sidebar {
+        width: 125px;
+        padding: 12px;
+      }
+
+      .input-area {
+        padding: 10px;
+      }
+    }
   </style>
 </head>
+
 <body>
   <div class="app">
+
     <aside class="sidebar">
       <h2>💜 ChatRooms</h2>
       <p>TEXT CHANNELS</p>
+
       <div class="channel"># general</div>
-      <div class="channel"># memes</div>
-      <div class="channel"># announcements</div>
-      <hr>
-      <p>ONLINE FRIENDS</p>
-      <div>🟢 You</div>
-      <div>⚪ Friends</div>
+
     </aside>
 
     <main class="chat">
-      <div class="header"># general</div>
+
+      <div class="header">
+        # general
+      </div>
+
       <div class="messages" id="messages">
         <div class="message">
           <strong>ChatRooms</strong><br>
-          Welcome to your new chatroom! 💜
+          Welcome to ChatRooms! 💜
         </div>
       </div>
 
       <div class="input-area">
-        <input id="messageInput" type="text"
-          placeholder="Message #general...">
+        <input
+          id="messageInput"
+          type="text"
+          placeholder="Message #general..."
+          maxlength="2000"
+        >
+
         <button onclick="sendMessage()">Send</button>
       </div>
+
     </main>
   </div>
 
@@ -128,7 +159,9 @@
       const input = document.getElementById("messageInput");
       const messages = document.getElementById("messages");
 
-      if (input.value.trim() === "") return;
+      const text = input.value.trim();
+
+      if (!text) return;
 
       const message = document.createElement("div");
       message.className = "message";
@@ -137,16 +170,25 @@
       username.textContent = "You";
 
       const content = document.createElement("div");
-      content.textContent = input.value;
+      content.textContent = text;
 
       message.appendChild(username);
       message.appendChild(document.createElement("br"));
       message.appendChild(content);
 
       messages.appendChild(message);
+
       input.value = "";
       messages.scrollTop = messages.scrollHeight;
     }
+
+    document.getElementById("messageInput")
+      .addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+          sendMessage();
+        }
+      });
   </script>
+
 </body>
 </html>

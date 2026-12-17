@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatRooms</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #313338;
+      color: white;
+    }
+
+    .app {
+      display: flex;
+      height: 100vh;
+    }
+
+    .sidebar {
+      width: 230px;
+      background: #2b2d31;
+      padding: 20px;
+    }
+
+    .sidebar h2 { color: #a78bfa; }
+
+    .channel {
+      padding: 12px;
+      margin: 8px 0;
+      background: #383a40;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .channel:hover { background: #484a52; }
+
+    .chat {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      padding: 20px;
+      background: #2b2d31;
+      font-weight: bold;
+      border-bottom: 1px solid #444;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .message {
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .message strong { color: #c4b5fd; }
+
+    .input-area {
+      display: flex;
+      padding: 15px;
+      gap: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: #383a40;
+      color: white;
+      outline: none;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #5865f2;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover { background: #4752c4; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h2>💜 ChatRooms</h2>
+      <p>TEXT CHANNELS</p>
+      <div class="channel"># general</div>
+      <div class="channel"># memes</div>
+      <div class="channel"># announcements</div>
+      <hr>
+      <p>ONLINE FRIENDS</p>
+      <div>🟢 You</div>
+      <div>⚪ Friends</div>
+    </aside>
+
+    <main class="chat">
+      <div class="header"># general</div>
+      <div class="messages" id="messages">
+        <div class="message">
+          <strong>ChatRooms</strong><br>
+          Welcome to your new chatroom! 💜
+        </div>
+      </div>
+
+      <div class="input-area">
+        <input id="messageInput" type="text"
+          placeholder="Message #general...">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("messageInput");
+      const messages = document.getElementById("messages");
+
+      if (input.value.trim() === "") return;
+
+      const message = document.createElement("div");
+      message.className = "message";
+
+      const username = document.createElement("strong");
+      username.textContent = "You";
+
+      const content = document.createElement("div");
+      content.textContent = input.value;
+
+      message.appendChild(username);
+      message.appendChild(document.createElement("br"));
+      message.appendChild(content);
+
+      messages.appendChild(message);
+      input.value = "";
+      messages.scrollTop = messages.scrollHeight;
+    }
+  </script>
+</body>
+</html>
